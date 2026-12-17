@@ -23,6 +23,7 @@
     </a>
     <nav class="menu" id="menu" aria-label="Menu principal">
       <a href="#produtos">Produtos</a>
+      <a href="#catalogo">Catálogo</a>
       <a href="#pintura">Cores</a>
       <a href="#obras">Obras</a>
       <a href="#orcamento">Orçamento</a>
@@ -52,7 +53,7 @@
         <a class="botao botao-whats" data-whats href="https://wa.me/5521976176072" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg> Pedir orçamento
         </a>
-        <a class="botao botao-linha" data-catalogo href="#produtos" target="_blank" rel="noopener">Ver catálogo de parede 3D</a>
+        <a class="botao botao-linha" href="#catalogo">Ver catálogo de parede 3D</a>
       </div>
       <ul class="provas">
         <li><b>+80</b><span>modelos de parede 3D</span></li>
@@ -94,6 +95,31 @@
       <p>Toque em um produto para ver os detalhes e pedir o orçamento dele no WhatsApp.</p>
     </div>
     <div class="cartoes" id="listaProdutos"><!-- preenchido pelo dados.js --></div>
+  </div>
+</section>
+
+<!-- CATÁLOGO (dados.js → CATALOGO) -->
+<section class="secao secao-clara catalogo" id="catalogo">
+  <div class="caixa">
+    <div class="titulo-secao catalogo-topo">
+      <div>
+        <p class="sobre-titulo">Catálogo de parede 3D</p>
+        <h2>Escolha o seu modelo</h2>
+        <p>Todos os modelos da fábrica, com tamanho da peça e preço. Toque na foto para ver maior.</p>
+      </div>
+      <a class="botao botao-linha botao-peq" data-catalogo href="#" target="_blank" rel="noopener">Abrir o PDF completo</a>
+    </div>
+    <div class="catalogo-barra">
+      <div class="filtros" id="catFiltros" role="group" aria-label="Filtrar modelos"></div>
+      <label class="busca">
+        <span class="sr">Procurar modelo pelo número</span>
+        <input type="search" id="catBusca" inputmode="numeric" placeholder="Nº do modelo" autocomplete="off">
+      </label>
+    </div>
+    <p class="cat-aviso" id="catAviso"></p>
+    <div class="cat-grade" id="catGrade"></div>
+    <p class="cat-vazio" id="catVazio" hidden>Nenhum modelo com esse número. <a data-whats href="#" target="_blank" rel="noopener">Pergunte no WhatsApp</a></p>
+    <div class="cat-mais"><button class="botao botao-linha" id="catMais" type="button">Ver mais modelos</button></div>
   </div>
 </section>
 
@@ -152,7 +178,7 @@
       <li>
         <span class="passo-num">1</span>
         <h3>Escolha o modelo</h3>
-        <p>Veja os produtos aqui no site ou no nosso catálogo de parede 3D.</p>
+        <p>Veja os produtos e o catálogo de parede 3D aqui no site.</p>
       </li>
       <li>
         <span class="passo-num">2</span>

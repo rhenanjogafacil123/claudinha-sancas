@@ -186,6 +186,105 @@ const GALERIA = [
 ];
 
 /* ---------------------------------------------------------
+   CATÁLOGO DE PAREDE 3D
+   Tirado do PDF "Catálogo de 3D - Claudinha Sancas" (Google Drive da loja).
+   Preços do catálogo com última edição em 02/10/2025.
+   // TROCAR: quando a loja mudar os preços, atualize aqui e a data abaixo.
+   - preco: valor em reais, sem "R$" (deixe "" para não mostrar preço)
+   - unidade: "m²" ou "metro"
+   - tam: tamanho da peça em cm
+   - pecas: quantas peças vão em 1 m²
+   - fotos na pasta catalogo/
+--------------------------------------------------------- */
+const CATALOGO_DATA = "outubro de 2025";
+
+const CATALOGO = [
+  { nome: "Ripado", tipo: "Frisos e ripados", foto: "catalogo/ripado.jpg", tam: "1 m x 35 cm", pecas: "2,88", preco: "48,00", unidade: "m²", nota: "Fica lindo como cabeceira ou painel de TV." },
+  { nome: "Boiserie", tipo: "Frisos e ripados", foto: "catalogo/boiserie.jpg", tam: "", pecas: "", preco: "3,50", unidade: "metro", nota: "Frisos finos que deixam o ambiente clássico." },
+  { nome: "Shiplap", tipo: "Frisos e ripados", foto: "catalogo/shiplap.jpg", tam: "1 m x 30 cm", pecas: "", preco: "48,00", unidade: "m²", nota: "Cola na horizontal ou na vertical. Imita madeira." },
+  { nome: "Modelo 1", tipo: "Parede 3D", foto: "catalogo/modelo-01.jpg", tam: "28,5 x 28,5 cm", pecas: "12,3", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 2", tipo: "Parede 3D", foto: "catalogo/modelo-02.jpg", tam: "28,5 x 29 cm", pecas: "14", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 3", tipo: "Parede 3D", foto: "catalogo/modelo-03.jpg", tam: "40 x 40 cm", pecas: "6,5", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 4", tipo: "Parede 3D", foto: "catalogo/modelo-04.jpg", tam: "35 x 53 cm", pecas: "5,4", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 5", tipo: "Parede 3D", foto: "catalogo/modelo-05.jpg", tam: "29 x 29 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 6", tipo: "Parede 3D", foto: "catalogo/modelo-06.jpg", tam: "29 x 29 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 7", tipo: "Parede 3D", foto: "catalogo/modelo-07.jpg", tam: "29,5 x 29,5 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 12", tipo: "Parede 3D", foto: "catalogo/modelo-12.jpg", tam: "23 x 35 cm", pecas: "15", preco: "42,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 13", tipo: "Parede 3D", foto: "catalogo/modelo-13.jpg", tam: "29 x 29 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 14", tipo: "Parede 3D", foto: "catalogo/modelo-14.jpg", tam: "50 x 50 cm", pecas: "4", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 15", tipo: "Parede 3D", foto: "catalogo/modelo-15.jpg", tam: "28 x 27,5 cm", pecas: "13", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 16", tipo: "Parede 3D", foto: "catalogo/modelo-16.jpg", tam: "40 x 40 cm", pecas: "6,25", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 17", tipo: "Parede 3D", foto: "catalogo/modelo-17.jpg", tam: "38 x 34 cm", pecas: "10,6", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 18", tipo: "Parede 3D", foto: "catalogo/modelo-18.jpg", tam: "48 x 45 cm", pecas: "4,6", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 19", tipo: "Parede 3D", foto: "catalogo/modelo-19.jpg", tam: "29,5 x 29,5 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 20", tipo: "Parede 3D", foto: "catalogo/modelo-20.jpg", tam: "28,5 x 28,5 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 21", tipo: "Parede 3D", foto: "catalogo/modelo-21.jpg", tam: "39,5 x 39 cm", pecas: "6,5", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 23", tipo: "Parede 3D", foto: "catalogo/modelo-23.jpg", tam: "39 x 39 cm", pecas: "6,6", preco: "36,00", unidade: "m²", nota: "Muita gente usa como cabeceira, parece a cabeceira capitonê." },
+  { nome: "Modelo 24", tipo: "Parede 3D", foto: "catalogo/modelo-24.jpg", tam: "35 x 35 cm", pecas: "8,2", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 25", tipo: "Parede 3D", foto: "catalogo/modelo-25.jpg", tam: "35 x 35 cm", pecas: "8,2", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 26", tipo: "Parede 3D", foto: "catalogo/modelo-26.jpg", tam: "39,5 x 39,5 cm", pecas: "6,5", preco: "35,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 27", tipo: "Parede 3D", foto: "catalogo/modelo-27.jpg", tam: "50 x 50 cm", pecas: "4", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 28", tipo: "Parede 3D", foto: "catalogo/modelo-28.jpg", tam: "35 x 35 cm", pecas: "8,2", preco: "35,00", unidade: "m²", nota: "Dá para montar de duas formas diferentes." },
+  { nome: "Modelo 29", tipo: "Parede 3D", foto: "catalogo/modelo-29.jpg", tam: "29,5 x 29 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 30", tipo: "Parede 3D", foto: "catalogo/modelo-30.jpg", tam: "29,5 x 29 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 31", tipo: "Parede 3D", foto: "catalogo/modelo-31.jpg", tam: "23 x 23 cm", pecas: "19", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 32", tipo: "Parede 3D", foto: "catalogo/modelo-32.jpg", tam: "48 x 25 cm", pecas: "8,3", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 33", tipo: "Parede 3D", foto: "catalogo/modelo-33.jpg", tam: "15,5 x 28,5 cm", pecas: "35", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 34", tipo: "Parede 3D", foto: "catalogo/modelo-34.jpg", tam: "52 x 19,5 cm", pecas: "13,1", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 35", tipo: "Parede 3D", foto: "catalogo/modelo-35.jpg", tam: "80 x 20 cm", pecas: "8", preco: "55,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 36", tipo: "Parede 3D", foto: "catalogo/modelo-36.jpg", tam: "28 x 28 cm", pecas: "13", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 37", tipo: "Parede 3D", foto: "catalogo/modelo-37.jpg", tam: "40 x 40 cm", pecas: "6,5", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 38", tipo: "Parede 3D", foto: "catalogo/modelo-38.jpg", tam: "29 x 29,5 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 39", tipo: "Parede 3D", foto: "catalogo/modelo-39.jpg", tam: "30 x 30 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 40", tipo: "Parede 3D", foto: "catalogo/modelo-40.jpg", tam: "40 x 40 cm", pecas: "6,25", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 41", tipo: "Parede 3D", foto: "catalogo/modelo-41.jpg", tam: "50 x 50 cm", pecas: "4", preco: "48,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 42", tipo: "Parede 3D", foto: "catalogo/modelo-42.jpg", tam: "35 x 35 cm", pecas: "8,2", preco: "36,00", unidade: "m²", nota: "Dá para montar de duas formas diferentes." },
+  { nome: "Modelo 43", tipo: "Parede 3D", foto: "catalogo/modelo-43.jpg", tam: "34,5 x 34,5 cm", pecas: "8,4", preco: "36,00", unidade: "m²", nota: "O mesmo modelo, colocado em posições diferentes." },
+  { nome: "Modelo 44", tipo: "Parede 3D", foto: "catalogo/modelo-44.jpg", tam: "29 x 29 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "O mesmo modelo, colocado em posições diferentes." },
+  { nome: "Modelo 45", tipo: "Parede 3D", foto: "catalogo/modelo-45.jpg", tam: "44 x 29 cm", pecas: "7,8", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 46", tipo: "Parede 3D", foto: "catalogo/modelo-46.jpg", tam: "50 x 50 cm", pecas: "4", preco: "48,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 47", tipo: "Parede 3D", foto: "catalogo/modelo-47.jpg", tam: "48 x 75 cm", pecas: "2,8", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 48", tipo: "Parede 3D", foto: "catalogo/modelo-48.jpg", tam: "49 x 40 cm", pecas: "5,1", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 49", tipo: "Parede 3D", foto: "catalogo/modelo-49.jpg", tam: "49 x 49 cm", pecas: "4,2", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 50", tipo: "Parede 3D", foto: "catalogo/modelo-50.jpg", tam: "40 x 40 cm", pecas: "6,4", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 51", tipo: "Parede 3D", foto: "catalogo/modelo-51.jpg", tam: "29 x 29 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 52", tipo: "Parede 3D", foto: "catalogo/modelo-52.jpg", tam: "50 x 50 cm", pecas: "4", preco: "48,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 53", tipo: "Parede 3D", foto: "catalogo/modelo-53.jpg", tam: "49 x 50 cm", pecas: "4", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 54", tipo: "Parede 3D", foto: "catalogo/modelo-54.jpg", tam: "49 x 37,5 cm", pecas: "5,5", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 55", tipo: "Parede 3D", foto: "catalogo/modelo-55.jpg", tam: "34,5 x 34,5 cm", pecas: "8,4", preco: "42,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 57", tipo: "Parede 3D", foto: "catalogo/modelo-57.jpg", tam: "39 x 34 cm", pecas: "15,2", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 58", tipo: "Parede 3D", foto: "catalogo/modelo-58.jpg", tam: "40 x 35 cm", pecas: "14,5", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 59", tipo: "Parede 3D", foto: "catalogo/modelo-59.jpg", tam: "49 x 32 cm", pecas: "12", preco: "40,00", unidade: "m²", nota: "Também fica bonito com o desenho incompleto." },
+  { nome: "Modelo 60", tipo: "Parede 3D", foto: "catalogo/modelo-60.jpg", tam: "29 x 26 cm", pecas: "18", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 63", tipo: "Parede 3D", foto: "catalogo/modelo-63.jpg", tam: "28 x 28 cm", pecas: "13", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 64", tipo: "Parede 3D", foto: "catalogo/modelo-64.jpg", tam: "33 x 30 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 65", tipo: "Parede 3D", foto: "catalogo/modelo-65.jpg", tam: "40 x 16 cm", pecas: "25,3", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 66", tipo: "Parede 3D", foto: "catalogo/modelo-66.jpg", tam: "50 x 50 cm", pecas: "4", preco: "45,00", unidade: "m²", nota: "Muita gente usa como cabeceira, parece a cabeceira capitonê." },
+  { nome: "Modelo 67", tipo: "Parede 3D", foto: "catalogo/modelo-67.jpg", tam: "29 x 44 cm", pecas: "8", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 68", tipo: "Parede 3D", foto: "catalogo/modelo-68.jpg", tam: "39 x 55 cm", pecas: "5,1", preco: "48,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 69", tipo: "Parede 3D", foto: "catalogo/modelo-69.jpg", tam: "18,5 x 29 x 49 cm", pecas: "8,6", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 70", tipo: "Parede 3D", foto: "catalogo/modelo-70.jpg", tam: "30,5 x 44,5 cm", pecas: "7,4", preco: "35,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 71", tipo: "Tijolinho", foto: "catalogo/modelo-71.jpg", tam: "39 x 29,5 cm", pecas: "8,7", preco: "36,00", unidade: "m²", nota: "Tijolinhos grudados formando uma peça." },
+  { nome: "Modelo 72", tipo: "Tijolinho", foto: "catalogo/modelo-72.jpg", tam: "6 x 19 cm", pecas: "95", preco: "45,00", unidade: "m²", nota: "Cada peça é um tijolinho solto." },
+  { nome: "Modelo 73", tipo: "Tijolinho", foto: "catalogo/modelo-73.jpg", tam: "49 x 45 cm", pecas: "4,6", preco: "48,00", unidade: "m²", nota: "Tijolinhos grudados e maiores." },
+  { nome: "Modelo 74", tipo: "Parede 3D", foto: "catalogo/modelo-74.jpg", tam: "30 x 29,5 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 75", tipo: "Parede 3D", foto: "catalogo/modelo-75.jpg", tam: "35 x 35 cm", pecas: "22", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 76", tipo: "Parede 3D", foto: "catalogo/modelo-76.jpg", tam: "19 x 19 x 38 cm", pecas: "21", preco: "48,00", unidade: "m²", nota: "Tem muitas formas de montar." },
+  { nome: "Modelo 77", tipo: "Parede 3D", foto: "catalogo/modelo-77.jpg", tam: "39 x 39 cm", pecas: "6,6", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 78", tipo: "Parede 3D", foto: "catalogo/modelo-78.jpg", tam: "39 x 39 cm", pecas: "6,6", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 79", tipo: "Parede 3D", foto: "catalogo/modelo-79.jpg", tam: "39 x 39 cm", pecas: "6,6", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 80", tipo: "Parede 3D", foto: "catalogo/modelo-80.jpg", tam: "31 x 39,5 cm", pecas: "8,2", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 81", tipo: "Parede 3D", foto: "catalogo/modelo-81.jpg", tam: "40 x 40 cm", pecas: "6,25", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 82", tipo: "Parede 3D", foto: "catalogo/modelo-82.jpg", tam: "34 x 34 cm", pecas: "8,7", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 83", tipo: "Parede 3D", foto: "catalogo/modelo-83.jpg", tam: "30 x 30 cm", pecas: "12", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 84", tipo: "Parede 3D", foto: "catalogo/modelo-84.jpg", tam: "50 x 50 cm", pecas: "4", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 85", tipo: "Parede 3D", foto: "catalogo/modelo-85.jpg", tam: "39,5 x 40 cm", pecas: "6,4", preco: "36,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 86", tipo: "Parede 3D", foto: "catalogo/modelo-86.jpg", tam: "30 x 44 cm", pecas: "7,6", preco: "40,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 87", tipo: "Parede 3D", foto: "catalogo/modelo-87.jpg", tam: "24 x 48 x 21,5 cm", pecas: "13", preco: "45,00", unidade: "m²", nota: "" },
+  { nome: "Modelo 88", tipo: "Parede 3D", foto: "catalogo/modelo-88.jpg", tam: "40 x 40 cm", pecas: "6,5", preco: "40,00", unidade: "m²", nota: "" }
+];
+
+/* ---------------------------------------------------------
    PERGUNTAS FREQUENTES (do material da própria loja)
 --------------------------------------------------------- */
 const PERGUNTAS = [

@@ -121,9 +121,18 @@
     $$(".obra", gal).forEach(function (o) { o.hidden = !(t === "Todas" || o.getAttribute("data-tipo") === t); });
   });
 
-  var jf = $("#janelaFoto"), atual = 0;
-  function visiveisComFoto() { return $$(".obra.tem-foto", gal).filter(function (o) { return !o.hidden; }); }
+  var jf = $("#janelaFoto"), atual = 0, modoFoto = "galeria";
+  function visiveisComFoto() {
+    if (modoFoto === "catalogo") return $$(".modelo", $("#catGrade")).filter(function (o) { return !o.hidden; });
+    return $$(".obra.tem-foto", gal).filter(function (o) { return !o.hidden; });
+  }
   function mostrar(fig) {
+    if (modoFoto === "catalogo") {
+      var m = CATALOGO[+fig.getAttribute("data-i")];
+      $("#fotoGrande").src = m.foto; $("#fotoGrande").alt = m.nome;
+      $("#fotoLegenda").textContent = m.nome + (m.tam ? " · " + m.tam : "") + (m.preco ? " · R$ " + m.preco + " o " + m.unidade : "");
+      return;
+    }
     var g = GALERIA[+fig.getAttribute("data-i")];
     $("#fotoGrande").src = g.foto; $("#fotoGrande").alt = g.legenda;
     $("#fotoLegenda").textContent = g.tipo + " · " + g.legenda;
@@ -134,8 +143,81 @@
       window.open(linkWhats("Olá! Vim pelo site e queria ver fotos de obras de " + fig.getAttribute("data-tipo") + "."), "_blank", "noopener");
       return;
     }
+    modoFoto = "galeria";
     var v = visiveisComFoto(); atual = v.indexOf(fig); mostrar(fig); abrir(jf);
   });
+
+  /* ---------- catálogo de parede 3D ---------- */
+  var catGrade = $("#catGrade");
+  if (catGrade && typeof CATALOGO !== "undefined") {
+    var POR_VEZ = 12, mostrando = POR_VEZ, catTipo = "Todos", catBusca = "";
+    var catTipos = ["Todos"];
+    CATALOGO.forEach(function (m) { if (catTipos.indexOf(m.tipo) < 0) catTipos.push(m.tipo); });
+    $("#catFiltros").innerHTML = catTipos.map(function (t, i) {
+      return '<button class="filtro' + (i === 0 ? " ativo" : "") + '" data-tipo="' + esc(t) + '" aria-pressed="' + (i === 0) + '">' + esc(t) + "</button>";
+    }).join("");
+    $("#catAviso").textContent = CATALOGO.length + " modelos. Preços do catálogo de " + CATALOGO_DATA +
+      ". Confirme o valor no WhatsApp antes de comprar.";
+
+    catGrade.innerHTML = CATALOGO.map(function (m, i) {
+      var info = [m.tam ? "Peça " + m.tam : "", m.pecas ? m.pecas + " peças por m²" : ""].filter(Boolean).join(" · ");
+      return '<article class="modelo" data-i="' + i + '" data-tipo="' + esc(m.tipo) + '">' +
+        '<button class="modelo-foto" type="button" aria-label="Ver foto maior: ' + esc(m.nome) + '">' +
+          '<img src="' + esc(m.foto) + '" alt="' + esc(m.nome) + '" loading="lazy"></button>' +
+        '<div class="modelo-corpo">' +
+          '<h3>' + esc(m.nome) + '</h3>' +
+          (info ? '<p class="modelo-info">' + esc(info) + '</p>' : "") +
+          (m.nota ? '<p class="modelo-nota">' + esc(m.nota) + '</p>' : "") +
+          '<div class="modelo-pe">' +
+            (m.preco ? '<p class="modelo-preco"><b>R$ ' + esc(m.preco) + '</b> o ' + esc(m.unidade) + '</p>' : '<p class="modelo-preco">Preço no WhatsApp</p>') +
+            '<a class="modelo-whats" target="_blank" rel="noopener" href="' +
+              esc(linkWhats("Olá! Vim pelo site e gostaria de um orçamento do " + m.nome + " do catálogo de parede 3D.")) +
+              '" aria-label="Pedir orçamento do ' + esc(m.nome) + ' no WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg> Orçamento</a>' +
+          '</div>' +
+        '</div></article>';
+    }).join("");
+
+    var catMais = $("#catMais");
+    function filtrarCatalogo() {
+      var achados = 0;
+      $$(".modelo", catGrade).forEach(function (el) {
+        var m = CATALOGO[+el.getAttribute("data-i")];
+        var passa = catBusca
+          ? (m.nome.replace(/\D/g, "") === catBusca || m.nome.toLowerCase().indexOf(catBusca) >= 0)
+          : (catTipo === "Todos" || m.tipo === catTipo);
+        if (passa) achados++;
+        el.hidden = !passa || (!catBusca && achados > mostrando);
+      });
+      var total = $$(".modelo", catGrade).filter(function (el) {
+        var m = CATALOGO[+el.getAttribute("data-i")];
+        return catTipo === "Todos" || m.tipo === catTipo;
+      }).length;
+      catMais.parentNode.hidden = !!catBusca || mostrando >= total;
+      catMais.textContent = "Ver mais modelos (" + (total - mostrando) + ")";
+      $("#catVazio").hidden = achados > 0;
+    }
+    $("#catFiltros").addEventListener("click", function (e) {
+      var b = e.target.closest(".filtro"); if (!b) return;
+      catTipo = b.getAttribute("data-tipo"); mostrando = POR_VEZ;
+      catBusca = ""; $("#catBusca").value = "";
+      $$(".filtro", $("#catFiltros")).forEach(function (x) { x.classList.toggle("ativo", x === b); x.setAttribute("aria-pressed", x === b); });
+      filtrarCatalogo();
+    });
+    $("#catBusca").addEventListener("input", function (e) {
+      catBusca = e.target.value.trim().toLowerCase().replace(/^modelo\s*/, "");
+      filtrarCatalogo();
+    });
+    catMais.addEventListener("click", function () {
+      mostrando += 24; filtrarCatalogo();
+    });
+    catGrade.addEventListener("click", function (e) {
+      var b = e.target.closest(".modelo-foto"); if (!b) return;
+      modoFoto = "catalogo";
+      var fig = b.closest(".modelo"), v = visiveisComFoto();
+      atual = v.indexOf(fig); mostrar(fig); abrir(jf);
+    });
+    filtrarCatalogo();
+  }
   function passar(d) {
     var v = visiveisComFoto(); if (!v.length) return;
     atual = (atual + d + v.length) % v.length; mostrar(v[atual]);
