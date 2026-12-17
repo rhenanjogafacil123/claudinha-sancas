@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>document.documentElement.className+=" js"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesso Claudinha — Fábrica de parede 3D e sancas de gesso</title>
+<meta name="description" content="Fábrica de gesso: mais de 80 modelos de parede 3D, sancas, shiplap, tijolinho e painel de TV. Peça seu orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- TOPO -->
+<header class="topo" id="topo">
+  <div class="caixa topo-linha">
+    <a href="#inicio" class="marca" aria-label="Gesso Claudinha, voltar ao início">
+      <span class="marca-cs" aria-hidden="true">CS</span>
+      <span class="marca-nome"><b>Claudinha</b><small>Sancas · Fábrica de gesso</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="#produtos">Produtos</a>
+      <a href="#pintura">Cores</a>
+      <a href="#obras">Obras</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#sobre">Quem somos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="botao botao-whats botao-peq" data-whats href="https://wa.me/5521976176072" target="_blank" rel="noopener">
+      <svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg><span>WhatsApp</span>
+    </a>
+    <button class="menu-abrir" id="menuAbrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ABERTURA -->
+<section class="abertura" id="inicio">
+  <div class="caixa abertura-grade">
+    <div class="abertura-texto">
+      <p class="selo"><span class="ponto"></span> Loja e fábrica de gesso</p>
+      <h1>Paredes em <em>3D.</em><br>Sancas com <em>LED.<svg aria-hidden="true" viewBox="0 0 120 14" preserveAspectRatio="none"><path pathLength="1" d="M3 10 Q52 -1 117 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <p class="lead">Escolha o modelo, mande as medidas pelo WhatsApp e receba seu orçamento direto da fábrica.</p>
+      <div class="acoes">
+        <a class="botao botao-whats" data-whats href="https://wa.me/5521976176072" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg> Pedir orçamento
+        </a>
+        <a class="botao botao-linha" data-catalogo href="#produtos" target="_blank" rel="noopener">Ver catálogo de parede 3D</a>
+      </div>
+      <ul class="provas">
+        <li><b>+80</b><span>modelos de parede 3D</span></li>
+        <li><b>Branco</b><span>pronto para pintar da sua cor</span></li>
+        <li><b>Retirada</b><span>direto na fábrica</span></li>
+      </ul>
+    </div>
+
+    <!-- Foto real de obra (Instagram @gessoclaudinha) -->
+    <figure class="foto-abertura">
+      <img src="galeria/quarto-sanca-led.jpg" alt="Quarto com sanca de gesso com LED no teto e parede 3D de ondas na cabeceira" width="960" height="1200">
+      <button class="etq etq-1" type="button">Sanca com LED</button>
+      <button class="etq etq-2" type="button">Parede 3D de ondas</button>
+      <figcaption class="foto-selo"><small>Obras da Claudinha</small><b>Quarto com LED</b></figcaption>
+      <div class="navegar">
+        <button aria-label="Foto anterior">‹</button>
+        <button aria-label="Pausar fotos">Ⅱ</button>
+        <button aria-label="Próxima foto">›</button>
+      </div>
+      <div class="indicadores" aria-hidden="true"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- FAIXA -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-trilho">
+    <span>Parede 3D</span><i></i><span>Sancas</span><i></i><span>Sanca com LED</span><i></i><span>Shiplap</span><i></i><span>Tijolinho</span><i></i><span>Painel de TV</span><i></i>
+    <span>Parede 3D</span><i></i><span>Sancas</span><i></i><span>Sanca com LED</span><i></i><span>Shiplap</span><i></i><span>Tijolinho</span><i></i><span>Painel de TV</span><i></i>
+  </div>
+</div>
+
+<!-- PRODUTOS -->
+<section class="secao" id="produtos">
+  <div class="caixa">
+    <div class="titulo-secao">
+      <p class="sobre-titulo">O que a gente fabrica</p>
+      <h2>Produtos</h2>
+      <p>Toque em um produto para ver os detalhes e pedir o orçamento dele no WhatsApp.</p>
+    </div>
+    <div class="cartoes" id="listaProdutos"><!-- preenchido pelo dados.js --></div>
+  </div>
+</section>
+
+<!-- SIMULADOR DE COR -->
+<section class="secao pintura" id="pintura">
+  <div class="moldura" aria-hidden="true"></div>
+  <div class="caixa pintura-grade">
+    <div class="pintura-texto revela">
+      <p class="sobre-titulo">Pinte do seu jeito</p>
+      <h2>Sai branco da fábrica. Fica da cor que você quiser.</h2>
+      <p>As peças de gesso saem brancas e aceitam qualquer tinta. Escolha um estilo e uma cor e veja como pode ficar.</p>
+
+      <div class="controle">
+        <p class="controle-rotulo">Estilo</p>
+        <div class="estilos" id="estilos" role="group" aria-label="Estilo da parede"></div>
+      </div>
+      <div class="controle">
+        <p class="controle-rotulo">Cor <b id="corNome">Branco</b></p>
+        <div class="amostras" id="amostras" role="group" aria-label="Cor da tinta"></div>
+      </div>
+      <a class="botao botao-whats" id="pinturaWhats" href="https://wa.me/5521976176072" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg> Pedir orçamento deste estilo
+      </a>
+    </div>
+    <div class="parede-teste revela" aria-label="Simulação da parede pintada" role="img" id="paredeTeste">
+      <div class="tx tx-parede3d" id="paredeTx"></div>
+      <div class="tinta" id="tinta"></div>
+      <div class="parede-luz"></div>
+      <span class="parede-nota">Simulação. A cor real depende da tinta.</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="secao secao-clara" id="obras">
+  <div class="caixa">
+    <div class="titulo-secao">
+      <p class="sobre-titulo">Inspiração</p>
+      <h2>Obras com o nosso gesso</h2>
+      <p>Alguns ambientes feitos com peças da fábrica. Toque na foto para ver maior.</p>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar obras"></div>
+    <div class="galeria" id="galeria"></div>
+    <p class="galeria-mais">Quer ver mais? <a data-instagram href="https://www.instagram.com/gessoclaudinha/" target="_blank" rel="noopener">Siga @gessoclaudinha no Instagram</a></p>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="secao" id="orcamento">
+  <div class="caixa">
+    <div class="titulo-secao">
+      <p class="sobre-titulo">Simples e rápido</p>
+      <h2>Como funciona o orçamento</h2>
+    </div>
+    <ol class="passos">
+      <li>
+        <span class="passo-num">1</span>
+        <h3>Escolha o modelo</h3>
+        <p>Veja os produtos aqui no site ou no nosso catálogo de parede 3D.</p>
+      </li>
+      <li>
+        <span class="passo-num">2</span>
+        <h3>Mande a medida</h3>
+        <p>No WhatsApp, diga o modelo e a medida da parede ou do cômodo. Pode mandar foto do lugar.</p>
+      </li>
+      <li>
+        <span class="passo-num">3</span>
+        <h3>Receba os valores</h3>
+        <p>A gente responde com o orçamento do material.</p>
+      </li>
+      <li>
+        <span class="passo-num">4</span>
+        <h3>Retire na fábrica</h3>
+        <p>Você busca na loja. Se precisar de frete ou de gesseiro, a gente indica gente de confiança.</p>
+      </li>
+    </ol>
+    <div class="aviso">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><b>Importante:</b> somos fábrica e vendemos o material. Não fazemos a colocação nem a entrega, mas indicamos profissionais que compram com a gente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM SOMOS -->
+<section class="secao secao-escura" id="sobre">
+  <div class="moldura" aria-hidden="true"></div>
+  <div class="caixa sobre-grade">
+    <figure class="sobre-foto">
+      <img src="galeria/fabrica-tijolinho.jpg" alt="Peças de tijolinho de gesso na mão, dentro da fábrica" loading="lazy" width="960" height="1200">
+      <figcaption><span class="marca-cs" aria-hidden="true">CS</span> Peças feitas aqui na fábrica</figcaption>
+    </figure>
+    <div>
+      <p class="sobre-titulo">Quem somos</p>
+      <h2>Uma fábrica de gesso que quer deixar sua casa ainda mais linda</h2>
+      <p>A Claudinha Sancas é loja e fábrica de gesso. Fazemos as peças aqui mesmo: parede 3D, sancas, shiplap, tijolinho e muito mais.</p>
+      <p>Nosso objetivo é simples: valorizar a sua casa com um acabamento bonito e prático, que você pode até colocar sozinho.</p>
+      <!-- TROCAR: se quiser, conte aqui a história da Claudinha e da fábrica (sem inventar números) -->
+      <ul class="lista-check">
+        <li>Mais de 80 modelos de parede 3D</li>
+        <li>Muitos modelos de sanca</li>
+        <li>Indicação de gesseiros e frete de confiança</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="secao" id="duvidas">
+  <div class="caixa caixa-estreita">
+    <div class="titulo-secao">
+      <p class="sobre-titulo">Antes de pedir</p>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="perguntas" id="perguntas"></div>
+  </div>
+</section>
+
+<!-- CHAMADA FINAL + CONTATO -->
+<section class="secao chamada" id="contato">
+  <div class="caixa">
+    <div class="chamada-cartao">
+      <div class="chamada-foto"><img src="galeria/parede-3d-luz.jpg" alt="Parede 3D iluminada com poltrona na frente" loading="lazy"></div>
+      <div class="chamada-conteudo">
+        <h2>Vamos deixar sua casa mais bonita?</h2>
+        <p>Mande o modelo e a medida no WhatsApp. A gente responde com o orçamento.</p>
+        <a class="botao botao-whats botao-grande" data-whats href="https://wa.me/5521976176072" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg> Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="contato-grade">
+      <div class="contato-item">
+        <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+        <div>
+          <h3>Endereço</h3>
+          <p id="endereco">Avenida Benedicto da Motta, 4</p>
+          <p class="pequeno">No Waze, procure por “Claudinha Sancas”.</p>
+          <a class="link-seta" id="linkMapa" href="#" target="_blank" rel="noopener">Abrir no mapa →</a>
+        </div>
+      </div>
+      <div class="contato-item">
+        <svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg>
+        <div>
+          <h3>Horário</h3>
+          <ul class="horario" id="horario"></ul>
+        </div>
+      </div>
+      <div class="contato-item">
+        <svg class="ico" aria-hidden="true"><use href="#i-fone"/></svg>
+        <div>
+          <h3>Fale com a gente</h3>
+          <p><a data-whats href="https://wa.me/5521976176072" target="_blank" rel="noopener" id="whatsTexto">WhatsApp (21) 97617-6072</a></p>
+          <p><a id="foneLink" href="tel:+552133841297">Telefone (21) 3384-1297</a></p>
+          <p><a data-instagram href="https://www.instagram.com/gessoclaudinha/" target="_blank" rel="noopener">Instagram @gessoclaudinha</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <div class="caixa rodape-linha">
+    <div class="marca marca-rodape">
+      <span class="marca-cs" aria-hidden="true">CS</span>
+      <span class="marca-nome"><b>Claudinha</b><small>Sancas · Fábrica de gesso</small></span>
+    </div>
+    <p>Parede 3D, sancas, shiplap, tijolinho e painel de TV.</p>
+    <p class="pequeno">© <span id="ano"></span> Gesso Claudinha — Claudinha Sancas</p>
+  </div>
+</footer>
+
+<!-- BOTÃO FLUTUANTE -->
+<a class="whats-flutua" data-whats href="https://wa.me/5521976176072" target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp">
+  <svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg>
+</a>
+
+<!-- JANELA DO PRODUTO -->
+<div class="janela" id="janelaProduto" role="dialog" aria-modal="true" aria-labelledby="jpNome" hidden>
+  <div class="janela-fundo" data-fechar></div>
+  <div class="janela-caixa">
+    <button class="janela-fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="jp-arte" id="jpArte"></div>
+    <div class="jp-corpo">
+      <p class="jp-etiqueta" id="jpEtiqueta"></p>
+      <h3 id="jpNome"></h3>
+      <p id="jpTexto"></p>
+      <ul class="lista-check" id="jpDetalhes"></ul>
+      <a class="botao botao-whats" id="jpBotao" href="#" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-whats"/></svg> Pedir orçamento deste produto
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOTO AMPLIADA -->
+<div class="janela janela-foto" id="janelaFoto" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <div class="janela-fundo" data-fechar></div>
+  <figure class="foto-caixa">
+    <button class="janela-fechar" data-fechar aria-label="Fechar">×</button>
+    <button class="foto-nav foto-ant" id="fotoAnt" aria-label="Foto anterior">‹</button>
+    <img id="fotoGrande" alt="">
+    <button class="foto-nav foto-prox" id="fotoProx" aria-label="Próxima foto">›</button>
+    <figcaption id="fotoLegenda"></figcaption>
+  </figure>
+</div>
+
+<!-- ÍCONES -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.2 8.2 0 1 1 6.83 3.73Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.7c1.56.68 2.18.73 2.96.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 13.5V17a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<script src="dados.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

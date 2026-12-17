@@ -1,0 +1,17 @@
+FOTOS DAS OBRAS
+
+As fotos desta pasta vieram do Instagram da loja (@gessoclaudinha).
+Confirme com a Claudinha que ela autoriza usar no site.
+
+Para trocar ou colocar mais fotos:
+1. Ponha a foto nova aqui nesta pasta (de preferência em pé, até 1200 pixels).
+2. Abra o arquivo dados.js e procure a parte GALERIA.
+3. Copie uma linha, troque o nome da foto, o tipo e a legenda.
+
+O "tipo" vira o filtro da galeria (Parede 3D, Sancas, Boiserie...).
+Use sempre o mesmo nome para o mesmo tipo.
+
+Fotos usadas fora da galeria:
+- quarto-sanca-led.jpg  -> abertura do site
+- fabrica-tijolinho.jpg -> parte "Quem somos"
+- parede-3d-luz.jpg     -> chamada final
