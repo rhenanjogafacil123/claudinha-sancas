@@ -339,8 +339,8 @@ h1,h2,h3{font-family:var(--titulo);line-height:1.06;letter-spacing:-.025em;font-
 .jp-corpo > p{color:var(--suave)}
 .jp-corpo .lista-check{margin:18px 0 26px;font-size:.96rem}
 .jp-corpo .botao{width:100%}
-.janela-foto .foto-caixa{position:relative;margin:0;max-width:min(1000px,100%);display:flex;flex-direction:column;align-items:center}
-.foto-caixa img{max-height:calc(100vh - 120px);border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.janela-foto .foto-caixa{position:relative;margin:0;width:min(1000px,calc(100vw - 40px));max-width:100%;display:flex;flex-direction:column;align-items:center}
+.foto-caixa img{display:block;max-width:100%;max-height:calc(100dvh - 120px);object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .foto-caixa figcaption{color:#fff;margin-top:12px;font-weight:600}
 .foto-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);font-size:1.8rem;z-index:2}
 .foto-ant{left:10px}.foto-prox{right:10px}
@@ -434,7 +434,9 @@ h1,h2,h3{font-family:var(--titulo);line-height:1.06;letter-spacing:-.025em;font-
   .contato-grade{grid-template-columns:1fr;gap:14px}
   .rodape .pequeno{margin-left:0}
   .janela{padding:0;place-items:end center}
-  .janela-foto{padding:12px;place-items:center}
+  .janela-foto{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));place-items:center}
+  .janela-foto .foto-caixa{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+  .janela-foto .janela-fechar{top:8px;right:8px;width:40px;height:40px}
   .janela-caixa{grid-template-columns:1fr;border-radius:16px 16px 0 0;max-height:92vh}
   .jp-arte{min-height:180px}
   .jp-corpo{padding:24px 20px 28px}
